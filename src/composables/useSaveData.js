@@ -201,6 +201,9 @@ export function useSaveData() {
   const exportSave = () => {
     if (!saveData.value) { error.value = '没有可导出的数据'; return null }
     try {
+      // Dirty fix: 游戏更新后存档字段路径变化，因此将影子变量status.period的值赋给period，以确保导出的存档包含正确的月份信息
+      saveData.value.period = saveData.value.status.period
+      
       const encrypted = serializeSaveFile(saveData.value)
       const slotId = saveData.value.saveSlotId || 1
       const name = `v10_userdata${slotId}.dat`
